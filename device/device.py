@@ -10,7 +10,6 @@ Usage:
 """
 
 import argparse
-import configparser
 import datetime
 import json
 import logging
@@ -39,11 +38,10 @@ DEFAULT_CONFIG = "device_config.json"
 
 
 def load_config(path: str) -> dict:
-    """Load and validate device configuration from an INI-style JSON file."""
-    config = configparser.ConfigParser()
-    config.read(path)
+    """Load and validate device configuration from a JSON file."""
+    with open(path, "r", encoding="utf-8") as f:
+        config = json.load(f)
 
-    section = config["DEFAULT"]
     required = [
         "endpoint",
         "cert_path",
@@ -53,26 +51,26 @@ def load_config(path: str) -> dict:
     ]
 
     for key in required:
-        if key not in section:
+        if key not in config:
             log.error("Missing required config key: %s", key)
             sys.exit(1)
 
     return {
-        "thing_name": section.get("thing_name", "DummyDevice"),
-        "client_id": section.get("client_id", "dummyDevice"),
-        "endpoint": section["endpoint"],
-        "cert_path": section["cert_path"],
-        "private_key_path": section["private_key_path"],
-        "root_ca_path": section["root_ca_path"],
-        "topic": section["topic"],
-        "interval_seconds": int(section.get("interval_seconds", "10")),
+        "thing_name": config.get("thing_name", "DummyDevice"),
+        "client_id": config.get("client_id", "dummyDevice"),
+        "endpoint": config["endpoint"],
+        "cert_path": config["cert_path"],
+        "private_key_path": config["private_key_path"],
+        "root_ca_path": config["root_ca_path"],
+        "topic": config["topic"],
+        "interval_seconds": int(config.get("interval_seconds", 10)),
         "temperature_range": (
-            float(section.get("temp_min", "20.0")),
-            float(section.get("temp_max", "40.0")),
+            float(config.get("temp_min", 20.0)),
+            float(config.get("temp_max", 40.0)),
         ),
         "humidity_range": (
-            float(section.get("humidity_min", "50.0")),
-            float(section.get("humidity_max", "90.0")),
+            float(config.get("humidity_min", 50.0)),
+            float(config.get("humidity_max", 90.0)),
         ),
     }
 

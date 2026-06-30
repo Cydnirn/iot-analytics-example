@@ -1,16 +1,14 @@
 {
-    "DEFAULT": {
-        "thing_name": "DummyDevice",
-        "client_id": "dummyDevice",
-        "endpoint": "<your-iot-endpoint>.iot.<region>.amazonaws.com",
-        "cert_path": "./certs/device.pem.crt",
-        "private_key_path": "./certs/private.pem.key",
-        "root_ca_path": "./certs/AmazonRootCA1.pem",
-        "topic": "iot/data",
-        "interval_seconds": 10,
-        "temp_min": 20.0,
-        "temp_max": 40.0,
-        "humidity_min": 50.0,
-        "humidity_max": 90.0
-    }
+  "thing_name": "DummyDevice",
+  "client_id": "dummyDevice",
+  "endpoint": "a1138tbftbjhbs-ats.iot.us-east-1.amazonaws.com",
+  "cert_path": "./certs/certificate.pem.crt",
+  "private_key_path": "./certs/private.pem.key",
+  "root_ca_path": "./certs/AmazonRootCA1.pem",
+  "topic": "iot/data",
+  "interval_seconds": 10,
+  "temp_min": 20.0,
+  "temp_max": 40.0,
+  "humidity_min": 50.0,
+  "humidity_max": 90.0
 }

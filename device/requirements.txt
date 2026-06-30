@@ -1,1 +1,1 @@
-aws-iot-device-sdk-python-v2>=1.0.0
+awsiotsdk>=1.30.0
